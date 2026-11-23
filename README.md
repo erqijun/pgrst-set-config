@@ -1,10 +1,10 @@
-# PostgREST DB 驱动配置（SET pgrst.*）：结论清单
+# PostgREST DB 驱动配置 + Root 多租户方案（SET pgrst.*）：结论清单
 
-> 2026-11-18~19 在自部署 Supabase 栈（PG 17.6 / PostgREST v14.18）上逐条实测 + PG / PostgREST 源码级核验。
+> 2026-11-18~23 在自部署 Supabase 栈（PG 17.6 / PostgREST v14.18）+ 原生 PG 17.6（RDS 模拟）上逐条实测 + PG / PostgREST 源码级核验。
 
 ## 一句话
 
-PostgREST 的配置可以存进数据库：`ALTER ROLE authenticator SET pgrst.键 = 值`——env 只是初始值。改配置**不碰 .env、不重建容器、零重启**，两条 SQL 秒级热生效。
+PostgREST 的配置可以存进数据库：`ALTER ROLE authenticator SET pgrst.键 = 值`——env 只是初始值。改配置**不碰 .env、不重建容器、零重启**，两条 SQL 秒级热生效。**在 RDS（无超管）上此路线被参数 ACL 墙挡（guc.c L6754-67），替代路线 = pre_config 函数 + 普通表存配置（实测通过）。**
 
 ## 三层回落链
 
@@ -82,7 +82,18 @@ docker logs --since 1m supabase-rest   # 找 "Config reloaded" 行
 
 | 文件 | 用途 |
 |---|---|
-| [docs/auto-register.md](docs/auto-register.md) | **自动注册触发器落地指南**（建 tenant_* schema 自动进名单+热加载，含防注入三层与验证步骤）|
+| [docs/root-multi-tenant.md](docs/root-multi-tenant.md) | **Root 多租户完整方案**（三角色三防线模型 / RDS 适配 / 备份恢复 / 降级清单，2026-11-23 全量实测版）|
+| [sql/root-multi-tenant-complete.sql](sql/root-multi-tenant-complete.sql) | **分场景可执行脚本**（Provider 工单 A / root 部署 B / 业务 C / 客户角色 D / 租户注册 E / 备份恢复 F）|
+| [sql/root-init-fresh.sql](sql/root-init-fresh.sql) | root 从零初始化（自托管镜像栈）|
+| [sql/root-migration.sql](sql/root-migration.sql) | root 原地迁移（自托管镜像栈）|
+| [sql/rds-deploy.sql](sql/rds-deploy.sql) | RDS Supabase-lite 部署配方（auth 函数 + RLS + pre_config）|
+| [sql/rds-seed-setup.sql](sql/rds-seed-setup.sql) | BYPASSRLS 种子角色配方（Provider 工单）|
+| [sql/rds-customer-role.sql](sql/rds-customer-role.sql) | 客户角色双层模型（五攻全拦实测）|
+| [sql/rds-pipeline.sql](sql/rds-pipeline.sql) | 管道函数（register/unregister_schema，替代事件触发器）|
+| [sql/rds-realtime-setup.sql](sql/rds-realtime-setup.sql) | realtime on RDS 前置配方（4 项）|
+| [sql/rds-ext-toggle.sql](sql/rds-ext-toggle.sql) | 扩展开关（GRANT/REVOKE 控制使用权）|
+| [sql/preconfig-test.sql](sql/preconfig-test.sql) | pre_config 表驱动热配置验证 |
+| [docs/auto-register.md](docs/auto-register.md) | 自动注册触发器落地指南（自托管事件触发器版）|
 | [sql/auto_register_schema.sql](sql/auto_register_schema.sql) | 触发器实现（含防注入注释与卸载命令）|
 | [sql/attack_test.sql](sql/attack_test.sql) | 注入验证载荷（逗号语义注入 + SQL 注入）|
 | [sql/attack_cleanup.sql](sql/attack_cleanup.sql) | 验证后清理脚本 |
