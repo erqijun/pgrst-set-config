@@ -1,0 +1,121 @@
+[
+    {
+        "label":  "空闲（无压测）",
+        "conc":  0,
+        "mode":  "keepalive",
+        "load":  null,
+        "secs":  12.03,
+        "pgCores":  0.011,
+        "restCores":  0.001,
+        "pgPeak":  2.08,
+        "restPeak":  0.17,
+        "host":  {
+                     "com.docker.backend.exe":  0.025,
+                     "vmmemWSL":  0.269,
+                     "wslrelay.exe":  0
+                 },
+        "samples":  10
+    },
+    {
+        "label":  "全表 复用连接 c=1",
+        "conc":  1,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=*",
+                     "conc":  1,
+                     "mode":  "keepalive",
+                     "requests":  112,
+                     "seconds":  8.06,
+                     "rps":  13.9,
+                     "p50_ms":  66.3,
+                     "p95_ms":  109.6,
+                     "p99_ms":  118.6,
+                     "max_ms":  189.8,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  98,
+                     "nodeCpuCores":  0.07
+                 },
+        "secs":  8.06,
+        "pgCores":  0.695,
+        "restCores":  0.083,
+        "pgPeak":  68.02,
+        "restPeak":  12,
+        "host":  {
+                     "com.docker.backend.exe":  0.027,
+                     "vmmemWSL":  0.921,
+                     "wslrelay.exe":  0.027
+                 },
+        "samples":  10
+    },
+    {
+        "label":  "全表 复用连接 c=100",
+        "conc":  100,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=*",
+                     "conc":  100,
+                     "mode":  "keepalive",
+                     "requests":  273,
+                     "seconds":  11.03,
+                     "rps":  24.7,
+                     "p50_ms":  2842.5,
+                     "p95_ms":  8685.7,
+                     "p99_ms":  10649.9,
+                     "max_ms":  10831,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  239,
+                     "nodeCpuCores":  0.24
+                 },
+        "secs":  11.03,
+        "pgCores":  3.584,
+        "restCores":  0.888,
+        "pgPeak":  449.83,
+        "restPeak":  121.68,
+        "host":  {
+                     "com.docker.backend.exe":  0.054,
+                     "vmmemWSL":  3.472,
+                     "wslrelay.exe":  0.227
+                 },
+        "samples":  6
+    },
+    {
+        "label":  "全表 新建连接 c=100",
+        "conc":  100,
+        "mode":  "newconn",
+        "load":  {
+                     "path":  "/orders?select=*",
+                     "conc":  100,
+                     "mode":  "newconn",
+                     "requests":  282,
+                     "seconds":  9.54,
+                     "rps":  29.6,
+                     "p50_ms":  2885.2,
+                     "p95_ms":  6465.3,
+                     "p99_ms":  9109.4,
+                     "max_ms":  9407.4,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  246.8,
+                     "nodeCpuCores":  0.34
+                 },
+        "secs":  9.54,
+        "pgCores":  3.637,
+        "restCores":  0.853,
+        "pgPeak":  511.38,
+        "restPeak":  107.55,
+        "host":  {
+                     "com.docker.backend.exe":  0.039,
+                     "vmmemWSL":  4.121,
+                     "wslrelay.exe":  0.287
+                 },
+        "samples":  8
+    }
+]

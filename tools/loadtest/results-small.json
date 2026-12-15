@@ -1,0 +1,155 @@
+[
+    {
+        "label":  "空闲（无压测）",
+        "conc":  0,
+        "mode":  "keepalive",
+        "load":  null,
+        "secs":  10.66,
+        "pgCores":  0.011,
+        "restCores":  0.002,
+        "pgPeak":  2.46,
+        "restPeak":  0.18,
+        "host":  {
+                     "com.docker.backend.exe":  0.026,
+                     "vmmemWSL":  0.195,
+                     "wslrelay.exe":  0
+                 },
+        "samples":  10
+    },
+    {
+        "label":  "小结果 复用连接 c=1",
+        "conc":  1,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  1,
+                     "mode":  "keepalive",
+                     "requests":  1453,
+                     "seconds":  8,
+                     "rps":  181.6,
+                     "p50_ms":  5.1,
+                     "p95_ms":  8.1,
+                     "p99_ms":  15.1,
+                     "max_ms":  90.5,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0,
+                     "nodeCpuCores":  0.11
+                 },
+        "secs":  8,
+        "pgCores":  0.241,
+        "restCores":  0.331,
+        "pgPeak":  35.17,
+        "restPeak":  34.09,
+        "host":  {
+                     "com.docker.backend.exe":  0.057,
+                     "vmmemWSL":  0.648,
+                     "wslrelay.exe":  0.016
+                 },
+        "samples":  10
+    },
+    {
+        "label":  "小结果 新建连接 c=1",
+        "conc":  1,
+        "mode":  "newconn",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  1,
+                     "mode":  "newconn",
+                     "requests":  718,
+                     "seconds":  8.01,
+                     "rps":  89.7,
+                     "p50_ms":  10.6,
+                     "p95_ms":  16.3,
+                     "p99_ms":  23.7,
+                     "max_ms":  50.3,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0,
+                     "nodeCpuCores":  0.15
+                 },
+        "secs":  8.01,
+        "pgCores":  0.134,
+        "restCores":  0.229,
+        "pgPeak":  14.18,
+        "restPeak":  23.34,
+        "host":  {
+                     "com.docker.backend.exe":  0.057,
+                     "vmmemWSL":  0.948,
+                     "wslrelay.exe":  0.07
+                 },
+        "samples":  10
+    },
+    {
+        "label":  "小结果 复用连接 c=100",
+        "conc":  100,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  100,
+                     "mode":  "keepalive",
+                     "requests":  2798,
+                     "seconds":  8.12,
+                     "rps":  344.4,
+                     "p50_ms":  188.4,
+                     "p95_ms":  850.9,
+                     "p99_ms":  1446.9,
+                     "max_ms":  2295.7,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.1,
+                     "nodeCpuCores":  0.3
+                 },
+        "secs":  8.12,
+        "pgCores":  0.616,
+        "restCores":  3.316,
+        "pgPeak":  72.79,
+        "restPeak":  446.4,
+        "host":  {
+                     "com.docker.backend.exe":  0.06,
+                     "vmmemWSL":  3.573,
+                     "wslrelay.exe":  0.094
+                 },
+        "samples":  8
+    },
+    {
+        "label":  "小结果 新建连接 c=100",
+        "conc":  100,
+        "mode":  "newconn",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  100,
+                     "mode":  "newconn",
+                     "requests":  1934,
+                     "seconds":  8.26,
+                     "rps":  234.2,
+                     "p50_ms":  405.4,
+                     "p95_ms":  550.4,
+                     "p99_ms":  661.7,
+                     "max_ms":  912.3,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.1,
+                     "nodeCpuCores":  0.82
+                 },
+        "secs":  8.26,
+        "pgCores":  0.525,
+        "restCores":  1.291,
+        "pgPeak":  60.19,
+        "restPeak":  184.95,
+        "host":  {
+                     "com.docker.backend.exe":  0.047,
+                     "vmmemWSL":  2.985,
+                     "wslrelay.exe":  0.463
+                 },
+        "samples":  6
+    }
+]

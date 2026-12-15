@@ -1,0 +1,240 @@
+[
+    {
+        "label":  "小结果 复用连接 c=10",
+        "conc":  10,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  10,
+                     "mode":  "keepalive",
+                     "requests":  4795,
+                     "seconds":  8.01,
+                     "rps":  598.7,
+                     "p50_ms":  14.3,
+                     "p95_ms":  34.9,
+                     "p99_ms":  51,
+                     "max_ms":  114.1,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.2,
+                     "nodeCpuCores":  0.46
+                 },
+        "secs":  8.01,
+        "pgCores":  1.034,
+        "restCores":  1.671,
+        "pgPeak":  124.44,
+        "restPeak":  197.64,
+        "host":  {
+                     "com.docker.backend.exe":  0.031,
+                     "vmmemWSL":  3.146,
+                     "wslrelay.exe":  0.129
+                 },
+        "samples":  6
+    },
+    {
+        "label":  "小结果 复用连接 c=50",
+        "conc":  50,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  50,
+                     "mode":  "keepalive",
+                     "requests":  6537,
+                     "seconds":  8.05,
+                     "rps":  812.4,
+                     "p50_ms":  55.8,
+                     "p95_ms":  94.6,
+                     "p99_ms":  133.2,
+                     "max_ms":  370.9,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.2,
+                     "nodeCpuCores":  0.51
+                 },
+        "secs":  8.05,
+        "pgCores":  1.147,
+        "restCores":  2.261,
+        "pgPeak":  118.72,
+        "restPeak":  251.44,
+        "host":  {
+                     "com.docker.backend.exe":  0.05,
+                     "vmmemWSL":  3.321,
+                     "wslrelay.exe":  0.173
+                 },
+        "samples":  8
+    },
+    {
+        "label":  "小结果 复用连接 c=100（重复 1）",
+        "conc":  100,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  100,
+                     "mode":  "keepalive",
+                     "requests":  5114,
+                     "seconds":  8.06,
+                     "rps":  634.5,
+                     "p50_ms":  145.8,
+                     "p95_ms":  230.3,
+                     "p99_ms":  345.5,
+                     "max_ms":  917.2,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.2,
+                     "nodeCpuCores":  0.46
+                 },
+        "secs":  8.06,
+        "pgCores":  1.009,
+        "restCores":  2.112,
+        "pgPeak":  128.39,
+        "restPeak":  247.85,
+        "host":  {
+                     "com.docker.backend.exe":  0.033,
+                     "vmmemWSL":  3.555,
+                     "wslrelay.exe":  0.128
+                 },
+        "samples":  8
+    },
+    {
+        "label":  "小结果 复用连接 c=100（重复 2）",
+        "conc":  100,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  100,
+                     "mode":  "keepalive",
+                     "requests":  3821,
+                     "seconds":  8.23,
+                     "rps":  464.1,
+                     "p50_ms":  135.5,
+                     "p95_ms":  639.2,
+                     "p99_ms":  974.7,
+                     "max_ms":  1580.6,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.1,
+                     "nodeCpuCores":  0.33
+                 },
+        "secs":  8.23,
+        "pgCores":  0.676,
+        "restCores":  3.92,
+        "pgPeak":  69.95,
+        "restPeak":  435.32,
+        "host":  {
+                     "com.docker.backend.exe":  0.046,
+                     "vmmemWSL":  3.662,
+                     "wslrelay.exe":  0.123
+                 },
+        "samples":  8
+    },
+    {
+        "label":  "小结果 c=100，rest 限 2 个 CPU",
+        "conc":  100,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  100,
+                     "mode":  "keepalive",
+                     "requests":  5409,
+                     "seconds":  8.18,
+                     "rps":  661.5,
+                     "p50_ms":  131.5,
+                     "p95_ms":  214.7,
+                     "p99_ms":  550.8,
+                     "max_ms":  1067.9,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.2,
+                     "nodeCpuCores":  0.38
+                 },
+        "secs":  8.18,
+        "pgCores":  0.867,
+        "restCores":  1.94,
+        "pgPeak":  105.31,
+        "restPeak":  210.49,
+        "host":  {
+                     "com.docker.backend.exe":  0.048,
+                     "vmmemWSL":  2.684,
+                     "wslrelay.exe":  0.136
+                 },
+        "samples":  10
+    },
+    {
+        "label":  "小结果 c=100，rest 限 1 个 CPU",
+        "conc":  100,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  100,
+                     "mode":  "keepalive",
+                     "requests":  3138,
+                     "seconds":  8.27,
+                     "rps":  379.4,
+                     "p50_ms":  214.6,
+                     "p95_ms":  410.2,
+                     "p99_ms":  922.4,
+                     "max_ms":  1329.9,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.1,
+                     "nodeCpuCores":  0.27
+                 },
+        "secs":  8.27,
+        "pgCores":  0.418,
+        "restCores":  0.996,
+        "pgPeak":  48.88,
+        "restPeak":  102.09,
+        "host":  {
+                     "com.docker.backend.exe":  0.021,
+                     "vmmemWSL":  1.419,
+                     "wslrelay.exe":  0.064
+                 },
+        "samples":  10
+    },
+    {
+        "label":  "小结果 c=100，rest 恢复不限制",
+        "conc":  100,
+        "mode":  "keepalive",
+        "load":  {
+                     "path":  "/orders?select=id,tenant_id,amt\u0026limit=1",
+                     "conc":  100,
+                     "mode":  "keepalive",
+                     "requests":  3324,
+                     "seconds":  8.27,
+                     "rps":  401.8,
+                     "p50_ms":  216.3,
+                     "p95_ms":  302.7,
+                     "p99_ms":  795.5,
+                     "max_ms":  1006.2,
+                     "errors":  0,
+                     "non200":  {
+
+                                },
+                     "mb":  0.1,
+                     "nodeCpuCores":  0.26
+                 },
+        "secs":  8.27,
+        "pgCores":  0.45,
+        "restCores":  0.997,
+        "pgPeak":  48.38,
+        "restPeak":  104.88,
+        "host":  {
+                     "com.docker.backend.exe":  0.021,
+                     "vmmemWSL":  1.477,
+                     "wslrelay.exe":  0.062
+                 },
+        "samples":  10
+    }
+]
