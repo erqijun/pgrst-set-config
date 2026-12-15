@@ -84,6 +84,7 @@ docker logs --since 1m supabase-rest   # 找 "Config reloaded" 行
 |---|---|
 | [docs/root-multi-tenant.md](docs/root-multi-tenant.md) | **Root 多租户完整方案**（三角色三防线模型 / RDS 适配 / 备份恢复 / 降级清单，2026-11-23 全量实测版）|
 | [sql/root-multi-tenant-complete.sql](sql/root-multi-tenant-complete.sql) | **分场景可执行脚本**（Provider 工单 A / root 部署 B / 业务 C / 客户角色 D / 租户注册 E / 备份恢复 F）|
+| [docs/rls-auth-jwt-performance.md](docs/rls-auth-jwt-performance.md) | 100 并发、CPU 突刺与 RLS 里的 `auth.jwt()`（已实测与推断分开标注；`rds-deploy.sql` 和 `root-multi-tenant-complete.sql` 的策略写法待改）|
 | [sql/root-init-fresh.sql](sql/root-init-fresh.sql) | root 从零初始化（自托管镜像栈）|
 | [sql/root-migration.sql](sql/root-migration.sql) | root 原地迁移（自托管镜像栈）|
 | [sql/rds-deploy.sql](sql/rds-deploy.sql) | RDS Supabase-lite 部署配方（auth 函数 + RLS + pre_config）|
