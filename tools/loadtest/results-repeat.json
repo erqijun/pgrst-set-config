@@ -1,0 +1,92 @@
+[
+    {
+        "round":  1,
+        "scenario":  "不限制 CPU",
+        "rps":  560.2,
+        "p50":  111.6,
+        "p99":  818.9,
+        "restCores":  4.149,
+        "restMsPerReq":  7.41,
+        "pgCores":  0.635
+    },
+    {
+        "round":  1,
+        "scenario":  "限制 2 个 CPU",
+        "rps":  817.8,
+        "p50":  113.2,
+        "p99":  221.4,
+        "restCores":  1.934,
+        "restMsPerReq":  2.37,
+        "pgCores":  0.918
+    },
+    {
+        "round":  1,
+        "scenario":  "连接池 100",
+        "rps":  1002.8,
+        "p50":  89.3,
+        "p99":  330.9,
+        "restCores":  2.257,
+        "restMsPerReq":  2.25,
+        "pgCores":  1.461
+    },
+    {
+        "round":  2,
+        "scenario":  "不限制 CPU",
+        "rps":  528.7,
+        "p50":  120.7,
+        "p99":  849.2,
+        "restCores":  3.976,
+        "restMsPerReq":  7.52,
+        "pgCores":  0.642
+    },
+    {
+        "round":  2,
+        "scenario":  "限制 2 个 CPU",
+        "rps":  759.1,
+        "p50":  115.6,
+        "p99":  383.7,
+        "restCores":  1.935,
+        "restMsPerReq":  2.55,
+        "pgCores":  0.867
+    },
+    {
+        "round":  2,
+        "scenario":  "连接池 100",
+        "rps":  682.3,
+        "p50":  100.3,
+        "p99":  852.3,
+        "restCores":  1.835,
+        "restMsPerReq":  2.69,
+        "pgCores":  2.673
+    },
+    {
+        "round":  3,
+        "scenario":  "不限制 CPU",
+        "rps":  923.6,
+        "p50":  93.7,
+        "p99":  360.3,
+        "restCores":  2.651,
+        "restMsPerReq":  2.87,
+        "pgCores":  1.125
+    },
+    {
+        "round":  3,
+        "scenario":  "限制 2 个 CPU",
+        "rps":  697.1,
+        "p50":  116,
+        "p99":  694,
+        "restCores":  1.935,
+        "restMsPerReq":  2.78,
+        "pgCores":  0.807
+    },
+    {
+        "round":  3,
+        "scenario":  "连接池 100",
+        "rps":  1004.2,
+        "p50":  88.5,
+        "p99":  264.8,
+        "restCores":  2.276,
+        "restMsPerReq":  2.27,
+        "pgCores":  1.388
+    }
+]

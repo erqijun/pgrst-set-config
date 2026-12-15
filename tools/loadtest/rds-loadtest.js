@@ -1,5 +1,6 @@
 // PostgREST 压测脚本（Node 18，无依赖）
 // 用法: ANON_KEY=... node rds-loadtest.js <path> <并发> <秒数> <newconn|keepalive>
+//   可选环境变量 LT_PORT 指定 rest 的端口，默认 18000
 //   newconn   每个请求新建一条 TCP 连接
 //   keepalive 复用连接
 const http = require('http');
@@ -10,7 +11,7 @@ const dur = parseInt(process.argv[4], 10);
 const mode = process.argv[5];
 const ANON = process.env.ANON_KEY;
 const HOST = 'localhost';
-const PORT = 18000;
+const PORT = parseInt(process.env.LT_PORT || '18000', 10);
 
 const keepAgent = mode === 'keepalive' ? new http.Agent({ keepAlive: true, maxSockets: Infinity }) : null;
 
